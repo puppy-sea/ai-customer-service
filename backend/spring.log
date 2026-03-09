@@ -53,3 +53,201 @@ Initialization Sequence datacenterId:7 workerId:28
 2026-03-09T09:40:53.383+08:00  INFO 35368 --- [ai-customer-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
 2026-03-09T09:40:54.118+08:00  INFO 35368 --- [ai-customer-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
 2026-03-09T09:40:54.128+08:00  INFO 35368 --- [ai-customer-service] [           main] c.a.b.AiCustomerServiceApplication       : Started AiCustomerServiceApplication in 5.241 seconds (process running for 5.949)
+2026-03-09T09:42:27.657+08:00  INFO 35368 --- [ai-customer-service] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-09T09:42:27.657+08:00  INFO 35368 --- [ai-customer-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-09T09:42:27.658+08:00  INFO 35368 --- [ai-customer-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44d48ccb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@515793375 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,nickname,avatar,create_time FROM sys_user WHERE (username = ?)
+==> Parameters: admin(String)
+<==    Columns: id, username, password, nickname, avatar, create_time
+<==        Row: 1, admin, admin123, 管理员, null, 2026-03-09 08:57:58
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44d48ccb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@565b105d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1131975092 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM conversation WHERE (start_time >= ? AND start_time < ?)
+==> Parameters: 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@565b105d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c0e9d1] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1531587530 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM chat_message WHERE (role = ? AND create_time >= ? AND create_time < ?)
+==> Parameters: ai(String), 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40c0e9d1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7b32fb94] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1347149827 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM chat_message WHERE (role = ? AND create_time >= ? AND create_time < ?)
+==> Parameters: human(String), 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7b32fb94]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c4072c9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1450513812 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,date,total_conversations,ai_reply_count,human_reply_count,satisfaction_rate FROM dashboard_stats WHERE (date = ?)
+==> Parameters: 2026-03-09(LocalDate)
+<==    Columns: id, date, total_conversations, ai_reply_count, human_reply_count, satisfaction_rate
+<==        Row: 5, 2026-03-09, 50, 42, 8, 92.00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6c4072c9]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f72083e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1188906094 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: UPDATE dashboard_stats SET date=?, total_conversations=?, ai_reply_count=?, human_reply_count=?, satisfaction_rate=? WHERE id=?
+==> Parameters: 2026-03-09(LocalDate), 3(Integer), 5(Integer), 1(Integer), 83.33(BigDecimal), 5(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2f72083e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@222a1553] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@762113762 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,question,answer,category,enabled,create_time,update_time FROM knowledge_base ORDER BY update_time DESC
+==> Parameters: 
+<==    Columns: id, question, answer, category, enabled, create_time, update_time
+<==        Row: 41, 怎么退货, <<BLOB>>, 售后, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 42, 运费多少, <<BLOB>>, 物流, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 43, 怎么开发票, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 44, 订单多久发货, <<BLOB>>, 物流, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 45, 可以修改收货地址吗, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 46, 订单可以取消吗, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 47, 优惠券怎么使用, <<BLOB>>, 营销, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 48, 收到商品有质量问题怎么办, <<BLOB>>, 售后, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 49, 支持哪些支付方式, <<BLOB>>, 支付, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 50, 联系客服时间, <<BLOB>>, 服务, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@222a1553]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2fc47458] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@737932664 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,session_id,visitor_name,visitor_ip,status,start_time,end_time FROM conversation ORDER BY start_time DESC
+==> Parameters: 
+<==    Columns: id, session_id, visitor_name, visitor_ip, status, start_time, end_time
+<==        Row: 1003, sess_20260309_003, 王同学, 192.168.1.35, AI_REPLIED, 2026-03-09 14:05:00, 2026-03-09 14:11:00
+<==        Row: 1002, sess_20260309_002, 李先生, 192.168.1.23, TRANSFERRED, 2026-03-09 10:25:00, 2026-03-09 10:33:00
+<==        Row: 1001, sess_20260309_001, 张女士, 192.168.1.11, AI_REPLIED, 2026-03-09 09:10:00, 2026-03-09 09:14:00
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2fc47458]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e724b48] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1429986744 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,session_id,visitor_name,visitor_ip,status,start_time,end_time FROM conversation WHERE id=?
+==> Parameters: 1003(Long)
+<==    Columns: id, session_id, visitor_name, visitor_ip, status, start_time, end_time
+<==        Row: 1003, sess_20260309_003, 王同学, 192.168.1.35, AI_REPLIED, 2026-03-09 14:05:00, 2026-03-09 14:11:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4e724b48]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@223031b2] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@680244641 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,conversation_id,role,content,create_time FROM chat_message WHERE (conversation_id = ?) ORDER BY create_time ASC
+==> Parameters: 1003(Long)
+<==    Columns: id, conversation_id, role, content, create_time
+<==        Row: 62, 1003, visitor, <<BLOB>>, 2026-03-09 14:05:09
+<==        Row: 63, 1003, ai, <<BLOB>>, 2026-03-09 14:05:18
+<==        Row: 64, 1003, visitor, <<BLOB>>, 2026-03-09 14:06:00
+<==        Row: 65, 1003, ai, <<BLOB>>, 2026-03-09 14:06:08
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@223031b2]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47137ac] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@179755346 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,session_id,visitor_name,visitor_ip,status,start_time,end_time FROM conversation ORDER BY start_time DESC
+==> Parameters: 
+<==    Columns: id, session_id, visitor_name, visitor_ip, status, start_time, end_time
+<==        Row: 1003, sess_20260309_003, 王同学, 192.168.1.35, AI_REPLIED, 2026-03-09 14:05:00, 2026-03-09 14:11:00
+<==        Row: 1002, sess_20260309_002, 李先生, 192.168.1.23, TRANSFERRED, 2026-03-09 10:25:00, 2026-03-09 10:33:00
+<==        Row: 1001, sess_20260309_001, 张女士, 192.168.1.11, AI_REPLIED, 2026-03-09 09:10:00, 2026-03-09 09:14:00
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47137ac]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef4e129] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1613955719 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,session_id,visitor_name,visitor_ip,status,start_time,end_time FROM conversation WHERE id=?
+==> Parameters: 1003(Long)
+<==    Columns: id, session_id, visitor_name, visitor_ip, status, start_time, end_time
+<==        Row: 1003, sess_20260309_003, 王同学, 192.168.1.35, AI_REPLIED, 2026-03-09 14:05:00, 2026-03-09 14:11:00
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ef4e129]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@210e08bc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1757042717 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,conversation_id,role,content,create_time FROM chat_message WHERE (conversation_id = ?) ORDER BY create_time ASC
+==> Parameters: 1003(Long)
+<==    Columns: id, conversation_id, role, content, create_time
+<==        Row: 62, 1003, visitor, <<BLOB>>, 2026-03-09 14:05:09
+<==        Row: 63, 1003, ai, <<BLOB>>, 2026-03-09 14:05:18
+<==        Row: 64, 1003, visitor, <<BLOB>>, 2026-03-09 14:06:00
+<==        Row: 65, 1003, ai, <<BLOB>>, 2026-03-09 14:06:08
+<==      Total: 4
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@210e08bc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7dcff9de] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1929910295 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,question,answer,category,enabled,create_time,update_time FROM knowledge_base ORDER BY update_time DESC
+==> Parameters: 
+<==    Columns: id, question, answer, category, enabled, create_time, update_time
+<==        Row: 41, 怎么退货, <<BLOB>>, 售后, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 42, 运费多少, <<BLOB>>, 物流, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 43, 怎么开发票, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 44, 订单多久发货, <<BLOB>>, 物流, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 45, 可以修改收货地址吗, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 46, 订单可以取消吗, <<BLOB>>, 订单, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 47, 优惠券怎么使用, <<BLOB>>, 营销, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 48, 收到商品有质量问题怎么办, <<BLOB>>, 售后, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 49, 支持哪些支付方式, <<BLOB>>, 支付, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==        Row: 50, 联系客服时间, <<BLOB>>, 服务, 1, 2026-03-09 09:40:53, 2026-03-09 09:40:53
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7dcff9de]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1177db4c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1416972038 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM conversation WHERE (start_time >= ? AND start_time < ?)
+==> Parameters: 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 3
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1177db4c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@345ab849] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1845665541 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM chat_message WHERE (role = ? AND create_time >= ? AND create_time < ?)
+==> Parameters: ai(String), 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 5
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@345ab849]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57bcb1bd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1344113473 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) AS total FROM chat_message WHERE (role = ? AND create_time >= ? AND create_time < ?)
+==> Parameters: human(String), 2026-03-09T00:00(LocalDateTime), 2026-03-10T00:00(LocalDateTime)
+<==    Columns: total
+<==        Row: 1
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57bcb1bd]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b311393] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@656060571 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: SELECT id,date,total_conversations,ai_reply_count,human_reply_count,satisfaction_rate FROM dashboard_stats WHERE (date = ?)
+==> Parameters: 2026-03-09(LocalDate)
+<==    Columns: id, date, total_conversations, ai_reply_count, human_reply_count, satisfaction_rate
+<==        Row: 5, 2026-03-09, 3, 5, 1, 83.33
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b311393]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a894e85] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1233610188 wrapping com.mysql.cj.jdbc.ConnectionImpl@79eeff87] will not be managed by Spring
+==>  Preparing: UPDATE dashboard_stats SET date=?, total_conversations=?, ai_reply_count=?, human_reply_count=?, satisfaction_rate=? WHERE id=?
+==> Parameters: 2026-03-09(LocalDate), 3(Integer), 5(Integer), 1(Integer), 83.33(BigDecimal), 5(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a894e85]
