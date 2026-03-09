@@ -1,0 +1,46 @@
+:root {
+  --bg-page: #f2f6fc;
+  --line-color: #e5edf8;
+  --text-main: #123566;
+  --text-sub: #7690b7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-family:
+    "Segoe UI",
+    "PingFang SC",
+    "Microsoft YaHei",
+    "Helvetica Neue",
+    sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.el-card {
+  border-radius: 14px;
+  border: 1px solid var(--line-color);
+  box-shadow: 0 6px 18px rgba(20, 58, 123, 0.06);
+}
+
+.el-table th.el-table__cell {
+  background: #f4f8ff;
+  color: #385988;
+}
+
+.el-table {
+  --el-table-header-text-color: #2f4f80;
+}
